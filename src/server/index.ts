@@ -13,10 +13,8 @@ import { teamWatcher } from './services/teamWatcher.js'
 import { cronScheduler } from './services/cronScheduler.js'
 import { handleProxyRequest } from './proxy/handler.js'
 import { ProviderService } from './services/providerService.js'
-import { handleHahaOAuthCallback } from './api/haha-oauth.js'
-import { handleHahaOpenAIOAuthCallback } from './api/haha-openai-oauth.js'
-import { handleCraycodeOAuthCallback } from './api/craycode-oauth.js'
-import { handleCraycodeOpenAIOAuthCallback } from './api/craycode-openai-oauth.js'
+import { handleSantiCodeOAuthCallback } from './api/santicode-oauth.js'
+import { handleSantiCodeOpenAIOAuthCallback } from './api/santicode-openai-oauth.js'
 import { handlePreviewFs } from './api/previewFs.js'
 import { handleLocalFile } from './api/localFile.js'
 import { sessionService } from './services/sessionService.js'
@@ -277,20 +275,16 @@ export function startServer(port = PORT, host = HOST) {
         }
 
         if (url.pathname === '/callback') {
-          const hahaResult = handleHahaOAuthCallback(url)
-          if (hahaResult) return hahaResult
-          const craycodeResult = handleCraycodeOAuthCallback(url)
-          if (craycodeResult) return craycodeResult
+          const santicodeResult = handleSantiCodeOAuthCallback(url)
+          if (santicodeResult) return santicodeResult
         }
 
         if (
           url.pathname === OPENAI_CODEX_REDIRECT_PATH ||
           url.pathname === '/callback/openai'
         ) {
-          const hahaResult = handleHahaOpenAIOAuthCallback(url)
-          if (hahaResult) return hahaResult
-          const craycodeResult = handleCraycodeOpenAIOAuthCallback(url)
-          if (craycodeResult) return craycodeResult
+          const santicodeResult = handleSantiCodeOpenAIOAuthCallback(url)
+          if (santicodeResult) return santicodeResult
         }
 
         // Preview filesystem — serve sandboxed workspace files for a session.

@@ -138,7 +138,7 @@ open "x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapt
 ### 4. 启动
 
 ```bash
-./bin/claude-haha
+./bin/santicode
 ```
 
 ### 5. 使用
@@ -166,11 +166,11 @@ open "x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapt
 如果你只想使用普通 Coding Agent，不希望暴露 `computer-use` MCP 工具，可以使用任一方式禁用：
 
 ```bash
-claude-haha --no-computer-use
-CLAUDE_COMPUTER_USE_ENABLED=0 claude-haha
+santicode --no-computer-use
+CLAUDE_COMPUTER_USE_ENABLED=0 santicode
 ```
 
-也可以写入全局配置文件 `~/.claude/craycode/computer-use-config.json`：
+也可以写入全局配置文件 `~/.claude/santicode/computer-use-config.json`：
 
 ```json
 {

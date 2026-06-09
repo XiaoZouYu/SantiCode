@@ -1,9 +1,9 @@
 {
-  "name": "craycode-desktop",
+  "name": "santicode-desktop",
   "private": true,
-  "version": "0.5.0",
-  "description": "Desktop coding agent workbench for CrayCode.",
-  "homepage": "https://github.com/youshiyilab/craycode",
+  "version": "0.0.1",
+  "description": "Desktop coding agent workbench for SantiCode.",
+  "homepage": "https://github.com/youshiyilab/santicode",
   "author": {
     "name": "youshiyilab",
     "email": "18978675606@163.com"
@@ -11,15 +11,15 @@
   "type": "module",
   "main": "electron-dist/main.cjs",
   "build": {
-    "appId": "com.craycode.desktop",
-    "productName": "CrayCode",
+    "appId": "com.santicode.desktop",
+    "productName": "SantiCode",
     "asar": true,
     "asarUnpack": [
       "dist/**",
       "node_modules/node-pty/**",
       "src-tauri/binaries/**"
     ],
-    "artifactName": "CrayCode-${version}-${os}-${arch}.${ext}",
+    "artifactName": "SantiCode-${version}-${os}-${arch}.${ext}",
     "npmRebuild": false,
     "directories": {
       "output": "build-artifacts/electron"
@@ -56,7 +56,7 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "CrayCode",
+      "shortcutName": "SantiCode",
       "runAfterFinish": true,
       "deleteAppDataOnUninstall": false
     },
@@ -68,13 +68,13 @@
       "icon": "src-tauri/icons",
       "category": "Development",
       "maintainer": "youshiyilab <18978675606@163.com>",
-      "executableName": "craycode"
+      "executableName": "santicode"
     },
     "publish": [
       {
         "provider": "github",
         "owner": "youshiyilab",
-        "repo": "craycode"
+        "repo": "santicode"
       }
     ]
   },

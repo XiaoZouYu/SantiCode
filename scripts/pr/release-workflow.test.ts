@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 
 describe('release desktop workflow', () => {
   function readReleaseWorkflow() {
@@ -81,10 +81,43 @@ describe('release desktop workflow', () => {
     }
 
     expect(desktopPackage.description).toBeTruthy()
-    expect(desktopPackage.homepage).toBe('https://github.com/youshiyilab/craycode')
+    expect(desktopPackage.homepage).toBe('https://github.com/youshiyilab/santicode')
     expect(desktopPackage.author?.name).toBe('youshiyilab')
     expect(desktopPackage.author?.email).toBe('18978675606@163.com')
     expect(desktopPackage.build?.linux?.maintainer).toBe('youshiyilab <18978675606@163.com>')
+  })
+
+  test('release version metadata stays synchronized across packaging sources', () => {
+    const rootPackage = JSON.parse(readFileSync('package.json', 'utf8')) as {
+      version: string
+    }
+    const packageLock = JSON.parse(readFileSync('package-lock.json', 'utf8')) as {
+      version: string
+      packages?: {
+        ''?: {
+          version?: string
+        }
+      }
+    }
+    const desktopPackage = JSON.parse(readFileSync('desktop/package.json', 'utf8')) as {
+      version: string
+    }
+    const tauriConfig = JSON.parse(readFileSync('desktop/src-tauri/tauri.conf.json', 'utf8')) as {
+      version: string
+    }
+    const cargoToml = readFileSync('desktop/src-tauri/Cargo.toml', 'utf8')
+    const cargoLock = readFileSync('desktop/src-tauri/Cargo.lock', 'utf8')
+    const releaseNotesPath = `release-notes/v${desktopPackage.version}.md`
+
+    expect(desktopPackage.version).toBe('0.0.1')
+    expect(rootPackage.version).toBe(desktopPackage.version)
+    expect(packageLock.version).toBe(desktopPackage.version)
+    expect(packageLock.packages?.['']?.version).toBe(desktopPackage.version)
+    expect(tauriConfig.version).toBe(desktopPackage.version)
+    expect(cargoToml).toContain(`version = "${desktopPackage.version}"`)
+    expect(cargoLock).toContain(`name = "santicode-desktop"\nversion = "${desktopPackage.version}"`)
+    expect(existsSync(releaseNotesPath)).toBe(true)
+    expect(readFileSync(releaseNotesPath, 'utf8')).toContain(`SantiCode v${desktopPackage.version}`)
   })
 
   test('release workflow requires macOS Gatekeeper launch approval for signed builds', () => {
@@ -113,6 +146,7 @@ describe('release desktop workflow', () => {
     expect(signingJob).toContain('Validate release signing and notarization secrets')
     expect(signingJob).toContain('outputs:')
     expect(signingJob).toContain('macos_signed: ${{ steps.validate.outputs.macos_signed }}')
+    expect(signingJob).toContain('windows_signed: ${{ steps.validate.outputs.windows_signed }}')
     for (const secret of [
       'MACOS_CERTIFICATE',
       'MACOS_CERTIFICATE_PASSWORD',
@@ -135,6 +169,8 @@ describe('release desktop workflow', () => {
     expect(signingJob).toContain('macos_signed=true')
     expect(signingJob).toContain('Windows signing secrets missing')
     expect(signingJob).toContain('::warning::Windows signing secrets missing')
+    expect(signingJob).toContain('windows_signed=false')
+    expect(signingJob).toContain('windows_signed=true')
 
     const macRequiredBlock = signingJob?.match(
       /missing=\(\)[\s\S]*?# Windows signing is optional:/,
@@ -146,6 +182,18 @@ describe('release desktop workflow', () => {
     expect(windowsOptionalBlock).toContain('::warning::')
     expect(windowsOptionalBlock).not.toContain('exit 1')
     expect(buildJob).toContain('- signing-preflight')
+    expect(buildJob).toContain('Build Electron release artifacts (signed macOS)')
+    expect(buildJob).toContain("if: matrix.smoke_platform == 'macos' && needs.signing-preflight.outputs.macos_signed == 'true'")
+    expect(buildJob).toContain('CSC_LINK: ${{ secrets.MACOS_CERTIFICATE }}')
+    expect(buildJob).toContain('APPLE_ID: ${{ secrets.APPLE_ID }}')
+    expect(buildJob).toContain('Build Electron release artifacts (unsigned macOS)')
+    expect(buildJob).toContain("if: matrix.smoke_platform == 'macos' && needs.signing-preflight.outputs.macos_signed != 'true'")
+    expect(buildJob).toContain('Build Electron release artifacts (signed Windows)')
+    expect(buildJob).toContain("if: matrix.smoke_platform == 'windows' && needs.signing-preflight.outputs.windows_signed == 'true'")
+    expect(buildJob).toContain('CSC_LINK: ${{ secrets.WINDOWS_CERTIFICATE }}')
+    expect(buildJob).toContain('Build Electron release artifacts (unsigned Windows)')
+    expect(buildJob).toContain("if: matrix.smoke_platform == 'windows' && needs.signing-preflight.outputs.windows_signed != 'true'")
+    expect(buildJob).toContain('Build Electron release artifacts (Linux)')
     expect(workflow.indexOf('signing-preflight:')).toBeLessThan(workflow.indexOf('build:'))
     expect(workflow.indexOf('signing-preflight:')).toBeLessThan(workflow.indexOf('Upload release artifacts for final publish'))
   })
@@ -208,23 +256,23 @@ describe('release desktop workflow', () => {
       }
     }
     const version = desktopPackage.version
-    expect(desktopPackage.build.artifactName).toBe('Claude-Code-Haha-${version}-${os}-${arch}.${ext}')
+    expect(desktopPackage.build.artifactName).toBe('SantiCode-${version}-${os}-${arch}.${ext}')
 
     const expectedReleaseAssets = [
-      `Claude-Code-Haha-${version}-mac-arm64.dmg`,
-      `Claude-Code-Haha-${version}-mac-arm64.dmg.blockmap`,
-      `Claude-Code-Haha-${version}-mac-arm64.zip`,
-      `Claude-Code-Haha-${version}-mac-arm64.zip.blockmap`,
-      `Claude-Code-Haha-${version}-mac-x64.dmg`,
-      `Claude-Code-Haha-${version}-mac-x64.dmg.blockmap`,
-      `Claude-Code-Haha-${version}-mac-x64.zip`,
-      `Claude-Code-Haha-${version}-mac-x64.zip.blockmap`,
-      `Claude-Code-Haha-${version}-linux-x86_64.AppImage`,
-      `Claude-Code-Haha-${version}-linux-amd64.deb`,
-      `Claude-Code-Haha-${version}-linux-arm64.AppImage`,
-      `Claude-Code-Haha-${version}-linux-arm64.deb`,
-      `Claude-Code-Haha-${version}-win-x64.exe`,
-      `Claude-Code-Haha-${version}-win-x64.exe.blockmap`,
+      `SantiCode-${version}-mac-arm64.dmg`,
+      `SantiCode-${version}-mac-arm64.dmg.blockmap`,
+      `SantiCode-${version}-mac-arm64.zip`,
+      `SantiCode-${version}-mac-arm64.zip.blockmap`,
+      `SantiCode-${version}-mac-x64.dmg`,
+      `SantiCode-${version}-mac-x64.dmg.blockmap`,
+      `SantiCode-${version}-mac-x64.zip`,
+      `SantiCode-${version}-mac-x64.zip.blockmap`,
+      `SantiCode-${version}-linux-x86_64.AppImage`,
+      `SantiCode-${version}-linux-amd64.deb`,
+      `SantiCode-${version}-linux-arm64.AppImage`,
+      `SantiCode-${version}-linux-arm64.deb`,
+      `SantiCode-${version}-win-x64.exe`,
+      `SantiCode-${version}-win-x64.exe.blockmap`,
     ]
     const namespacedMetadata = [
       'latest-mac-macOS-ARM64.yml',
@@ -268,15 +316,15 @@ describe('release desktop workflow', () => {
     const buildJob = extractJob(workflow, 'build')
     const publishJob = extractJob(workflow, 'publish-release')
     const expectedFiles = [
-      'Claude-Code-Haha-${APP_VERSION}-mac-arm64.dmg',
-      'Claude-Code-Haha-${APP_VERSION}-mac-arm64.zip',
-      'Claude-Code-Haha-${APP_VERSION}-mac-x64.dmg',
-      'Claude-Code-Haha-${APP_VERSION}-mac-x64.zip',
-      'Claude-Code-Haha-${APP_VERSION}-linux-x86_64.AppImage',
-      'Claude-Code-Haha-${APP_VERSION}-linux-amd64.deb',
-      'Claude-Code-Haha-${APP_VERSION}-linux-arm64.AppImage',
-      'Claude-Code-Haha-${APP_VERSION}-linux-arm64.deb',
-      'Claude-Code-Haha-${APP_VERSION}-win-x64.exe',
+      'SantiCode-${APP_VERSION}-mac-arm64.dmg',
+      'SantiCode-${APP_VERSION}-mac-arm64.zip',
+      'SantiCode-${APP_VERSION}-mac-x64.dmg',
+      'SantiCode-${APP_VERSION}-mac-x64.zip',
+      'SantiCode-${APP_VERSION}-linux-x86_64.AppImage',
+      'SantiCode-${APP_VERSION}-linux-amd64.deb',
+      'SantiCode-${APP_VERSION}-linux-arm64.AppImage',
+      'SantiCode-${APP_VERSION}-linux-arm64.deb',
+      'SantiCode-${APP_VERSION}-win-x64.exe',
     ]
 
     for (const file of expectedFiles) {
@@ -309,7 +357,7 @@ describe('release desktop workflow', () => {
       {
         provider: 'github',
         owner: 'youshiyilab',
-        repo: 'cc-haha',
+        repo: 'santicode',
       },
     ])
     expect(desktopPackage.build.mac?.publish).toBeUndefined()

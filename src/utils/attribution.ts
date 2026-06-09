@@ -76,8 +76,8 @@ export function getAttributionTexts(): AttributionTexts {
     isInternalModelRepoCached() || isKnownPublicModel
       ? getPublicModelName(model)
       : 'Claude Opus 4.7'
-  const defaultAttribution = `🤖 Generated with [CrayCode](${PRODUCT_URL})`
-  const defaultCommit = `Co-Authored-By: ${modelName} <noreply@craycode.dev>`
+  const defaultAttribution = `🤖 Generated with [SantiCode](${PRODUCT_URL})`
+  const defaultCommit = `Co-Authored-By: ${modelName} <noreply@santicode.dev>`
 
   const settings = getInitialSettings()
 
@@ -325,7 +325,7 @@ export async function getEnhancedPRAttribution(
     return ''
   }
 
-  const defaultAttribution = `🤖 Generated with [CrayCode](${PRODUCT_URL})`
+  const defaultAttribution = `🤖 Generated with [SantiCode](${PRODUCT_URL})`
 
   // Get AppState first
   const appState = getAppState()

@@ -2,19 +2,19 @@
 layout: home
 
 hero:
-  name: CrayCode
+  name: SantiCode
   text: 本地可运行的 Claude Code
   tagline: 基于泄露源码修复，支持接入任意 Anthropic 兼容 API（MiniMax、OpenRouter 等）
   image:
     src: /images/logo-horizontal.png
-    alt: CrayCode
+    alt: SantiCode
   actions:
     - theme: brand
       text: 快速开始
       link: /guide/quick-start
     - theme: alt
       text: GitHub
-      link: https://github.com/youshiyilab/craycode
+      link: https://github.com/youshiyilab/santicode
 
 features:
   - icon: "\U0001F5A5"

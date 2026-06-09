@@ -1,10 +1,10 @@
 [package]
-name = "craycode-desktop"
-version = "0.3.2"
+name = "santicode-desktop"
+version = "0.0.1"
 edition = "2021"
 
 [lib]
-name = "craycode_desktop_lib"
+name = "santicode_desktop_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [build-dependencies]

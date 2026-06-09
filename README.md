@@ -1,23 +1,23 @@
-# CrayCode
+# SantiCode
 
 <p align="center">
-  <img src="docs/images/app-icon.png" alt="CrayCode" width="240">
+  <img src="docs/images/app-icon.png" alt="SantiCode" width="240">
 </p>
 
 <div align="center">
 
-[![GitHub Stars](https://img.shields.io/github/stars/youshiyilab/craycode?style=social)](https://github.com/youshiyilab/craycode/stargazers)
-[![GitHub Forks](https://img.shields.io/github/forks/youshiyilab/craycode?style=social)](https://github.com/youshiyilab/craycode/network/members)
-[![GitHub Issues](https://img.shields.io/github/issues/youshiyilab/craycode)](https://github.com/youshiyilab/craycode/issues)
-[![GitHub Pull Requests](https://img.shields.io/github/issues-pr/youshiyilab/craycode)](https://github.com/youshiyilab/craycode/pulls)
-[![License](https://img.shields.io/github/license/youshiyilab/craycode)](https://github.com/youshiyilab/craycode/blob/main/LICENSE)
+[![GitHub Stars](https://img.shields.io/github/stars/youshiyilab/santicode?style=social)](https://github.com/youshiyilab/santicode/stargazers)
+[![GitHub Forks](https://img.shields.io/github/forks/youshiyilab/santicode?style=social)](https://github.com/youshiyilab/santicode/network/members)
+[![GitHub Issues](https://img.shields.io/github/issues/youshiyilab/santicode)](https://github.com/youshiyilab/santicode/issues)
+[![GitHub Pull Requests](https://img.shields.io/github/issues-pr/youshiyilab/santicode)](https://github.com/youshiyilab/santicode/pulls)
+[![License](https://img.shields.io/github/license/youshiyilab/santicode)](https://github.com/youshiyilab/santicode/blob/main/LICENSE)
 [![中文](https://img.shields.io/badge/🇨🇳_中文-当前-blue)](README.md)
 [![English](https://img.shields.io/badge/🇺🇸_English-Available-green)](README.en.md)
 [![Docs](https://img.shields.io/badge/📖_文档站点-Visit-FF7A00)](https://sczhiyuan.com.cn)
 
 </div>
 
-CrayCode 基于 2026-03-31 从 Anthropic npm registry 泄露的 Claude Code 源码修复而来，现在主要是一个**桌面端 Claude Code 工作台**：把会话、多项目、分支 / Worktree、右侧代码改动、代码 Diff、权限审批、模型提供商、Computer Use、H5 远程访问、IM 接入和定时任务集中到一个 macOS / Windows / Linux APP 里。
+SantiCode 是基于 2026-03-31 从 Anthropic npm registry 泄露的 Claude Code 源码修复而来的**桌面端 SantiCode 工作台**：把会话、多项目、分支 / Worktree、右侧代码改动、代码 Diff、权限审批、模型提供商、Computer Use、H5 远程访问、IM 接入和定时任务集中到一个 macOS / Windows / Linux APP 里。
 
 <p align="center">
   <a href="#桌面端预览">桌面端预览</a> · <a href="#安装桌面端">安装桌面端</a> · <a href="#桌面端亮点">桌面端亮点</a> · <a href="#赞助与合作">赞助与合作</a> · <a href="#更多文档">更多文档</a>
@@ -27,10 +27,10 @@ CrayCode 基于 2026-03-31 从 Anthropic npm registry 泄露的 Claude Code 源�
 
 ## 桌面端预览
 
-CrayCode 的桌面端把会话、多项目、分支 / Worktree、右侧代码改动、代码 Diff、权限确认、提供商配置和远程入口集中到一个图形化工作台里，适合不想长期停留在终端里的日常开发工作流。
+SantiCode 的桌面端把会话、多项目、分支 / Worktree、右侧代码改动、代码 Diff、权限确认、提供商配置和远程入口集中到一个图形化工作台里，适合不想长期停留在终端里的日常开发工作流。
 
 <p align="center">
-  <a href="https://github.com/youshiyilab/craycode/releases"><img src="https://img.shields.io/badge/⬇_下载桌面端-macOS_%7C_Windows_%7C_Linux-FF7A00?style=for-the-badge" alt="下载桌面端"></a>
+  <a href="https://github.com/youshiyilab/santicode/releases"><img src="https://img.shields.io/badge/⬇_下载桌面端-macOS_%7C_Windows_%7C_Linux-FF7A00?style=for-the-badge" alt="下载桌面端"></a>
   &nbsp;
   <a href="docs/desktop/04-installation.md"><img src="https://img.shields.io/badge/📖_安装指南-Guide-gray?style=for-the-badge" alt="安装指南"></a>
 </p>
@@ -54,7 +54,7 @@ CrayCode 的桌面端把会话、多项目、分支 / Worktree、右侧代码改
 
 ## 安装桌面端
 
-1. 前往 [Releases](https://github.com/youshiyilab/craycode/releases) 下载 macOS / Windows / Linux 桌面端安装包。
+1. 前往 [Releases](https://github.com/youshiyilab/santicode/releases) 下载 macOS / Windows / Linux 桌面端安装包。
 2. 首次启动后，在桌面端设置里配置模型提供商、API Key 和默认模型。
 3. 当前版本暂未签名，首次安装需要手动放行一次（macOS 解除隔离、Windows 点"仍要运行"）。详见 [桌面端安装指南](docs/desktop/04-installation.md)。
 
@@ -65,7 +65,7 @@ CrayCode 的桌面端把会话、多项目、分支 / Worktree、右侧代码改
 ```bash
 bun install
 cp .env.example .env
-./bin/craycode
+./bin/santicode
 ```
 
 更多配置见 [环境变量](docs/guide/env-vars.md) 和 [全局使用](docs/guide/global-usage.md)。
@@ -100,7 +100,7 @@ cp .env.example .env
 | [IM 接入](docs/im/) | 通过 Telegram / 飞书 / 微信 / 钉钉远程对话、切换项目和审批权限 |
 | [Computer Use](docs/features/computer-use.md) | 桌面控制功能（截屏、鼠标、键盘）— [架构解析](docs/features/computer-use-architecture.md) |
 | [桌面端](docs/desktop/) | Electron + React 图形化客户端 — [快速上手](docs/desktop/01-quick-start.md) \| [架构设计](docs/desktop/02-architecture.md) \| [安装指南](docs/desktop/04-installation.md) |
-| [全局使用](docs/guide/global-usage.md) | 在任意目录启动 craycode |
+| [全局使用](docs/guide/global-usage.md) | 在任意目录启动 santicode |
 | [常见问题](docs/guide/faq.md) | 常见错误排查 |
 | [源码修复记录](docs/reference/fixes.md) | 相对于原始泄露源码的修复内容 |
 | [项目结构](docs/reference/project-structure.md) | 代码目录结构说明 |
@@ -197,13 +197,13 @@ cp .env.example .env
 
 ## ⭐ Star 趋势图
 
-如果这个项目对您有帮助，请给个 ⭐ Star 支持一下，让更多的人看到 CrayCode！
+如果这个项目对您有帮助，请给个 ⭐ Star 支持一下，让更多的人看到 SantiCode！
 
-<a href="https://www.star-history.com/#youshiyilab/craycode&Date">
+<a href="https://www.star-history.com/#youshiyilab/santicode&Date">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=youshiyilab/craycode&type=Date&theme=dark" />
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=youshiyilab/craycode&type=Date" />
-    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=youshiyilab/craycode&type=Date" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=youshiyilab/santicode&type=Date&theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=youshiyilab/santicode&type=Date" />
+    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=youshiyilab/santicode&type=Date" />
   </picture>
 </a>
 

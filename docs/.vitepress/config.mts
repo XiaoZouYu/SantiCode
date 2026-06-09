@@ -185,8 +185,8 @@ const enSidebar = [
 ]
 
 export default withMermaid(defineConfig({
-  title: 'CrayCode',
-  description: 'CrayCode —— 桌面端 AI 编程工作台，支持多模型提供商、IM 接入与定时任务',
+  title: 'SantiCode',
+  description: 'SantiCode —— 桌面端 AI 编程工作台，支持多模型提供商、IM 接入与定时任务',
   lastUpdated: true,
   base: '/',
 
@@ -231,7 +231,7 @@ export default withMermaid(defineConfig({
       description: 'A locally runnable version repaired from the leaked Claude Code source, with support for any Anthropic-compatible API endpoint.',
       themeConfig: {
         editLink: {
-          pattern: 'https://github.com/youshiyilab/craycode/edit/main/docs/:path',
+          pattern: 'https://github.com/youshiyilab/santicode/edit/main/docs/:path',
           text: 'Edit this page on GitHub',
         },
         nav: [
@@ -245,18 +245,18 @@ export default withMermaid(defineConfig({
 
   themeConfig: {
     editLink: {
-      pattern: 'https://github.com/youshiyilab/craycode/edit/main/docs/:path',
+      pattern: 'https://github.com/youshiyilab/santicode/edit/main/docs/:path',
       text: '在 GitHub 上编辑此页',
     },
     search: {
       provider: 'local',
     },
     socialLinks: [
-      { icon: 'github', link: 'https://github.com/youshiyilab/craycode' },
+      { icon: 'github', link: 'https://github.com/youshiyilab/santicode' },
     ],
     footer: {
       message: 'Released under the MIT License.',
-      copyright: 'Copyright 2026 CrayCode Contributors',
+      copyright: 'Copyright 2026 SantiCode Contributors',
     },
   },
 }))

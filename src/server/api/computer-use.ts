@@ -458,7 +458,7 @@ async function runSetup(): Promise<SetupResult> {
 }
 
 // ============================================================================
-// Authorized Apps configuration — stored in ~/.claude/craycode/computer-use-config.json
+// Authorized Apps configuration — stored in ~/.claude/santicode/computer-use-config.json
 // ============================================================================
 
 type AuthorizedApp = {

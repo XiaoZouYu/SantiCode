@@ -7,7 +7,7 @@ import {
 } from './appZoom'
 
 export const CURRENT_DESKTOP_PERSISTENCE_SCHEMA_VERSION = 1
-export const DESKTOP_PERSISTENCE_VERSION_KEY = 'craycode.persistence.schemaVersion'
+export const DESKTOP_PERSISTENCE_VERSION_KEY = 'santicode.persistence.schemaVersion'
 
 type DesktopMigrationReport = {
   migratedKeys: string[]
@@ -15,10 +15,10 @@ type DesktopMigrationReport = {
 
 type StorageLike = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>
 
-const TAB_STORAGE_KEY = 'craycode-open-tabs'
-const SESSION_RUNTIME_STORAGE_KEY = 'craycode-session-runtime'
-const THEME_STORAGE_KEY = 'craycode-theme'
-const LOCALE_STORAGE_KEY = 'craycode-locale'
+const TAB_STORAGE_KEY = 'santicode-open-tabs'
+const SESSION_RUNTIME_STORAGE_KEY = 'santicode-session-runtime'
+const THEME_STORAGE_KEY = 'santicode-theme'
+const LOCALE_STORAGE_KEY = 'santicode-locale'
 const EFFORT_LEVELS = ['low', 'medium', 'high', 'max']
 
 function readJson(storage: StorageLike, key: string): unknown {

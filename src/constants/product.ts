@@ -1,4 +1,4 @@
-export const PRODUCT_URL = 'https://github.com/youshiyilab/craycode'
+export const PRODUCT_URL = 'https://github.com/youshiyilab/santicode'
 
 // Claude Code Remote session URLs
 export const CLAUDE_AI_BASE_URL = 'https://claude.ai'

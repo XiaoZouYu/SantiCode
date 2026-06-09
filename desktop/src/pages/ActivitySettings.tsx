@@ -56,8 +56,8 @@ const DATE_LOCALES: Record<Locale, string> = {
   kr: 'ko-KR',
 }
 const DEFAULT_PROFILE: DesktopProfilePreferences = {
-  displayName: 'craycode',
-  subtitle: 'github.com/youshiyilab/craycode',
+  displayName: 'santicode',
+  subtitle: 'github.com/youshiyilab/santicode',
   avatarFile: null,
   avatarUpdatedAt: null,
 }

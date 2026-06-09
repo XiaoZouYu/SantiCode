@@ -1,6 +1,12 @@
-const version = process.env.CRAYCODE_LOCAL_VERSION ?? '999.0.0-local';
-const packageUrl = process.env.CRAYCODE_LOCAL_PACKAGE_URL ?? 'craycode';
-const buildTime = process.env.CRAYCODE_LOCAL_BUILD_TIME ?? new Date().toISOString();
+const version =
+  process.env.SANTICODE_LOCAL_VERSION ??
+  '0.0.1';
+const packageUrl =
+  process.env.SANTICODE_LOCAL_PACKAGE_URL ??
+  'santicode';
+const buildTime =
+  process.env.SANTICODE_LOCAL_BUILD_TIME ??
+  new Date().toISOString();
 
 process.env.CLAUDE_CODE_LOCAL_SKIP_REMOTE_PREFETCH ??= '1';
 

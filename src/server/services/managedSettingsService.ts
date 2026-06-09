@@ -16,12 +16,12 @@ export class ManagedSettingsService {
 
   private getSettingsPath(): string {
     const configDir = this.getConfigDir()
-    const craycodeDir = path.join(configDir, 'craycode')
-    const legacyDir = path.join(configDir, 'cc-haha')
-    // Use new craycode dir if it exists, otherwise fall back to legacy cc-haha
-    if (existsSync(craycodeDir)) return path.join(craycodeDir, 'settings.json')
+    const santicodeDir = path.join(configDir, 'santicode')
+    const legacyDir = path.join(configDir, 'santicode')
+    // Use new santicode dir if it exists, otherwise fall back to legacy santicode
+    if (existsSync(santicodeDir)) return path.join(santicodeDir, 'settings.json')
     if (existsSync(legacyDir)) return path.join(legacyDir, 'settings.json')
-    return path.join(craycodeDir, 'settings.json')
+    return path.join(santicodeDir, 'settings.json')
   }
 
   private async withWriteLock<T>(
@@ -64,7 +64,7 @@ export class ManagedSettingsService {
     await ensurePersistentStorageUpgraded()
     return readRecoverableJsonFile({
       filePath: this.getSettingsPath(),
-      label: 'craycode managed settings',
+      label: 'santicode managed settings',
       defaultValue: {},
       normalize: normalizeJsonObject,
     })

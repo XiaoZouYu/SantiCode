@@ -678,11 +678,11 @@ describe('Feishu: isOutsideWorkDir', () => {
 describe('Feishu: project picker card', () => {
   const sampleProjects: RecentProject[] = [
     {
-      projectPath: '/Users/dev/craycode',
-      realPath: '/Users/dev/craycode',
-      projectName: 'craycode',
+      projectPath: '/Users/dev/santicode',
+      realPath: '/Users/dev/santicode',
+      projectName: 'santicode',
       isGit: true,
-      repoName: 'craycode',
+      repoName: 'santicode',
       branch: 'main',
       modifiedAt: '2026-04-11T00:00:00Z',
       sessionCount: 3,
@@ -771,12 +771,12 @@ describe('Feishu: project picker card', () => {
     expect(info.length).toBe(2)
     // Title markdown
     expect(info[0].tag).toBe('markdown')
-    expect(info[0].content).toContain('**craycode**')
+    expect(info[0].content).toContain('**santicode**')
     expect(info[0].content).toContain('*main*')
     // Path markdown (notation = small grey)
     expect(info[1].tag).toBe('markdown')
     expect(info[1].text_size).toBe('notation')
-    expect(info[1].content).toContain('craycode')
+    expect(info[1].content).toContain('santicode')
   })
 
   it('row without branch has no separator dot in title', () => {
@@ -795,8 +795,8 @@ describe('Feishu: project picker card', () => {
     expect(btn1.text.content).toBe('选择')
     expect(btn1.size).toBe('small')
     expect(btn1.value.action).toBe('pick_project')
-    expect(btn1.value.realPath).toBe('/Users/dev/craycode')
-    expect(btn1.value.projectName).toBe('craycode')
+    expect(btn1.value.realPath).toBe('/Users/dev/santicode')
+    expect(btn1.value.projectName).toBe('santicode')
 
     const btn2 = getRowButton(rows[1])
     expect(btn2.value.realPath).toBe('/Users/dev/desktop')
@@ -878,16 +878,16 @@ describe('Feishu: card.action.trigger parsing', () => {
       action: {
         value: {
           action: 'pick_project',
-          realPath: '/Users/dev/craycode',
-          projectName: 'craycode',
+          realPath: '/Users/dev/santicode',
+          projectName: 'santicode',
         },
       },
       context: { open_chat_id: 'oc_chat_123' },
     }
 
     expect(event.action.value.action).toBe('pick_project')
-    expect(event.action.value.realPath).toBe('/Users/dev/craycode')
-    expect(event.action.value.projectName).toBe('craycode')
+    expect(event.action.value.realPath).toBe('/Users/dev/santicode')
+    expect(event.action.value.projectName).toBe('santicode')
   })
 
   it('ignores non-handled actions', () => {

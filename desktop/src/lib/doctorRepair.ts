@@ -3,15 +3,15 @@ import { APP_ZOOM_STORAGE_KEY, LEGACY_UI_ZOOM_STORAGE_KEY } from './appZoom'
 import { DESKTOP_PERSISTENCE_VERSION_KEY } from './persistenceMigrations'
 
 export const SAFE_DOCTOR_STORAGE_KEYS = [
-  'craycode-open-tabs',
-  'craycode-session-runtime',
-  'craycode-theme',
-  'craycode-locale',
-  // Legacy cc-haha keys for backward-compat cleanup
-  'cc-haha-open-tabs',
-  'cc-haha-session-runtime',
-  'cc-haha-theme',
-  'cc-haha-locale',
+  'santicode-open-tabs',
+  'santicode-session-runtime',
+  'santicode-theme',
+  'santicode-locale',
+  // Legacy santicode keys for backward-compat cleanup
+  'santicode-open-tabs',
+  'santicode-session-runtime',
+  'santicode-theme',
+  'santicode-locale',
   APP_ZOOM_STORAGE_KEY,
   LEGACY_UI_ZOOM_STORAGE_KEY,
   DESKTOP_PERSISTENCE_VERSION_KEY,

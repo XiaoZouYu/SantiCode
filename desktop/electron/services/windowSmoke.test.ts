@@ -10,12 +10,12 @@ describe('Electron window smoke diagnostics', () => {
   })
 
   it('writes a focused visible window snapshot for packaged UI diagnostics', () => {
-    const tempDir = mkdtempSync(join(tmpdir(), 'craycode-window-smoke-'))
+    const tempDir = mkdtempSync(join(tmpdir(), 'santicode-window-smoke-'))
     const logPath = join(tempDir, 'window-smoke.jsonl')
     try {
       writeWindowSmokeSnapshot({
         getBounds: () => ({ x: 10, y: 20, width: 1280, height: 820 }),
-        getTitle: () => 'CrayCode',
+        getTitle: () => 'SantiCode',
         isDestroyed: () => false,
         isFocused: () => true,
         isFullScreen: () => false,
@@ -27,14 +27,14 @@ describe('Electron window smoke diagnostics', () => {
           isLoading: vi.fn(() => false),
         },
       } as never, 'did-finish-load', {
-        CRAYCODE_ELECTRON_WINDOW_SMOKE_LOG: logPath,
+        SANTICODE_ELECTRON_WINDOW_SMOKE_LOG: logPath,
       })
 
       expect(JSON.parse(readFileSync(logPath, 'utf8')).trim).toBeUndefined()
       const payload = JSON.parse(readFileSync(logPath, 'utf8'))
       expect(payload).toMatchObject({
         reason: 'did-finish-load',
-        title: 'Claude Code Companion',
+        title: 'SantiCode',
         visible: true,
         focused: true,
         minimized: false,

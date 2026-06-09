@@ -23,25 +23,25 @@ function getDesktopTokenFilePath(): string | null {
   return filePath ? filePath : null
 }
 
-function getCcHahaDir(): string {
+function getCcSantiCodeDir(): string {
   const configDir =
     process.env.CLAUDE_CONFIG_DIR || path.join(os.homedir(), '.claude')
-  const craycodeDir = path.join(configDir, 'craycode')
-  const legacyDir = path.join(configDir, 'cc-haha')
-  // Use new craycode dir if it exists, otherwise fall back to legacy cc-haha
-  if (fs.existsSync(craycodeDir)) return craycodeDir
+  const santicodeDir = path.join(configDir, 'santicode')
+  const legacyDir = path.join(configDir, 'santicode')
+  // Use new santicode dir if it exists, otherwise fall back to legacy santicode
+  if (fs.existsSync(santicodeDir)) return santicodeDir
   if (fs.existsSync(legacyDir)) return legacyDir
-  // Neither exists — create the new craycode dir
-  return craycodeDir
+  // Neither exists — create the new santicode dir
+  return santicodeDir
 }
 
 function getFileBackedStorageMarkerPath(): string {
-  return path.join(getCcHahaDir(), FILE_BACKED_STORAGE_MARKER_FILE)
+  return path.join(getCcSantiCodeDir(), FILE_BACKED_STORAGE_MARKER_FILE)
 }
 
 function markFileBackedStorageUsed(): void {
   try {
-    fs.mkdirSync(getCcHahaDir(), { recursive: true })
+    fs.mkdirSync(getCcSantiCodeDir(), { recursive: true })
     fs.writeFileSync(getFileBackedStorageMarkerPath(), '1\n', { mode: 0o600 })
   } catch (error) {
     logError(error)

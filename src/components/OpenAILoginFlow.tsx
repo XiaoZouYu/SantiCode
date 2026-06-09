@@ -149,7 +149,7 @@ export function OpenAILoginFlow({
       setStatus({ state: 'success', warning })
       void sendNotification(
         {
-          message: 'CrayCode OpenAI login successful',
+          message: 'SantiCode OpenAI login successful',
           notificationType: 'auth_success',
         },
         terminal,

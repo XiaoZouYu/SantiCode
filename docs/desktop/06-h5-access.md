@@ -15,7 +15,7 @@ H5 访问是一个可选的个人/团队使用入口。开启后，你可以把�
    - 反向代理访问：例如 `https://cc.example.com`
 6. 如果你使用固定域名，可以填写公开访问地址，设置页会据此生成 H5 URL。
 
-H5 设置保存到 `~/.claude/craycode/settings.json`。系统只保存 Token 哈希，不保存 Token 明文。
+H5 设置保存到 `~/.claude/santicode/settings.json`。系统只保存 Token 哈希，不保存 Token 明文。
 
 ## 访问地址
 

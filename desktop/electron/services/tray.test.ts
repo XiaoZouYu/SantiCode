@@ -86,7 +86,7 @@ describe('Electron tray service', () => {
       const quit = vi.fn()
 
       const controller = await installTray({
-        app: { name: 'CrayCode' } as never,
+        app: { name: 'SantiCode' } as never,
         desktopRoot: root,
         show,
         quit,
@@ -94,14 +94,14 @@ describe('Electron tray service', () => {
 
       expect(trayMocks.createFromPath).toHaveBeenCalledWith(iconPath)
       expect(trayMocks.Tray).toHaveBeenCalledTimes(1)
-      expect(trayMocks.tray.setToolTip).toHaveBeenCalledWith('CrayCode')
+      expect(trayMocks.tray.setToolTip).toHaveBeenCalledWith('SantiCode')
       expect(trayMocks.buildFromTemplate).toHaveBeenCalledTimes(1)
 
       const template = trayMocks.buildFromTemplate.mock.calls[0]?.[0] as Array<{ label?: string, click?: () => void, type?: string }>
       expect(template.map(item => item.label ?? item.type)).toEqual([
-        'Show CrayCode',
+        'Show SantiCode',
         'separator',
-        'Quit CrayCode',
+        'Quit SantiCode',
       ])
 
       template[0]?.click?.()

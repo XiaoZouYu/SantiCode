@@ -58,7 +58,7 @@ Deconstructing the architecture behind Claude Code's agent framework from source
 
 ## Illustration Notes
 
-All diagrams use a dark background (#1a1a2e) with CrayCode orange-blue accent (#FF7A00), consistent with Claude Code's official documentation style.
+All diagrams use a dark background (#1a1a2e) with SantiCode orange-blue accent (#FF7A00), consistent with Claude Code's official documentation style.
 
 | Image | Description | Document |
 |-------|-------------|----------|
@@ -121,9 +121,9 @@ All diagrams use a dark background (#1a1a2e) with CrayCode orange-blue accent (#
 
 ## Related Resources
 
-- [CrayCode Home](/)
+- [SantiCode Home](/)
 - [Memory System Documentation](/en/memory/01-usage-guide)
-- [Agent Tool Source Code](https://github.com/youshiyilab/craycode/tree/main/src/tools/AgentTool/)
-- [Swarm Infrastructure](https://github.com/youshiyilab/craycode/tree/main/src/utils/swarm/)
-- [Task Management System](https://github.com/youshiyilab/craycode/tree/main/src/tasks/)
-- [GitHub Issues](https://github.com/youshiyilab/craycode/issues)
+- [Agent Tool Source Code](https://github.com/youshiyilab/santicode/tree/main/src/tools/AgentTool/)
+- [Swarm Infrastructure](https://github.com/youshiyilab/santicode/tree/main/src/utils/swarm/)
+- [Task Management System](https://github.com/youshiyilab/santicode/tree/main/src/tasks/)
+- [GitHub Issues](https://github.com/youshiyilab/santicode/issues)

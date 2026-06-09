@@ -55,7 +55,7 @@ Claude 的"做梦"机制——后台静默整合记忆的深度解析，涵盖�
 
 ## 🖼️ 配图说明
 
-所有配图采用深色背景（#1a1a2e）+ CrayCode 橙蓝品牌色（#FF7A00）风格，与 Claude Code 官方文档一致。
+所有配图采用深色背景（#1a1a2e）+ SantiCode 橙蓝品牌色（#FF7A00）风格，与 Claude Code 官方文档一致。
 
 | 图片 | 说明 | 尺寸 |
 |------|------|------|
@@ -113,9 +113,9 @@ Claude 的"做梦"机制——后台静默整合记忆的深度解析，涵盖�
 
 ## 🔗 相关资源
 
-- [CrayCode 主页](/)
-- [记忆系统源码](https://github.com/youshiyilab/craycode/tree/main/src/memdir/)
-- [自动提取服务](https://github.com/youshiyilab/craycode/tree/main/src/services/extractMemories/)
-- [AutoDream 服务](https://github.com/youshiyilab/craycode/tree/main/src/services/autoDream/)
-- [DreamTask 任务](https://github.com/youshiyilab/craycode/tree/main/src/tasks/DreamTask/)
-- [GitHub Issues](https://github.com/youshiyilab/craycode/issues)
+- [SantiCode 主页](/)
+- [记忆系统源码](https://github.com/youshiyilab/santicode/tree/main/src/memdir/)
+- [自动提取服务](https://github.com/youshiyilab/santicode/tree/main/src/services/extractMemories/)
+- [AutoDream 服务](https://github.com/youshiyilab/santicode/tree/main/src/services/autoDream/)
+- [DreamTask 任务](https://github.com/youshiyilab/santicode/tree/main/src/tasks/DreamTask/)
+- [GitHub Issues](https://github.com/youshiyilab/santicode/issues)

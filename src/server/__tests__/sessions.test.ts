@@ -1507,7 +1507,7 @@ describe('SessionService', () => {
   })
 
   it('should throw when workDir does not exist', async () => {
-    expect(service.createSession('/tmp/definitely-missing-craycode')).rejects.toThrow(
+    expect(service.createSession('/tmp/definitely-missing-santicode')).rejects.toThrow(
       'Working directory does not exist'
     )
   })

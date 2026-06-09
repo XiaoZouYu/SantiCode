@@ -2,7 +2,7 @@ import { isInBundledMode } from 'src/utils/bundledMode.js';
 import { getCurrentInstallationType } from 'src/utils/doctorDiagnostic.js';
 import { isEnvTruthy } from 'src/utils/envUtils.js';
 import { useStartupNotification } from './useStartupNotification.js';
-const NPM_DEPRECATION_MESSAGE = 'CrayCode has switched from npm to native installer. See https://github.com/youshiyilab/craycode for more options.';
+const NPM_DEPRECATION_MESSAGE = 'SantiCode has switched from npm to native installer. See https://github.com/youshiyilab/santicode for more options.';
 export function useNpmDeprecationNotification() {
   useStartupNotification(_temp);
 }

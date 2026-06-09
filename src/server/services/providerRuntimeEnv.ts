@@ -234,9 +234,9 @@ export function readActiveProviderManagedEnv(
   options?: { serverPort?: number },
 ): Record<string, string> | null {
   try {
-    const craycodePath = path.join(configDir, 'craycode', 'providers.json')
-    const legacyPath = path.join(configDir, 'cc-haha', 'providers.json')
-    const providersPath = fs.existsSync(craycodePath) ? craycodePath : legacyPath
+    const santicodePath = path.join(configDir, 'santicode', 'providers.json')
+    const legacyPath = path.join(configDir, 'santicode', 'providers.json')
+    const providersPath = fs.existsSync(santicodePath) ? santicodePath : legacyPath
     const raw = fs.readFileSync(providersPath, 'utf-8')
     const index = normalizeProvidersIndex(JSON.parse(raw))
     if (!index?.activeId) return null

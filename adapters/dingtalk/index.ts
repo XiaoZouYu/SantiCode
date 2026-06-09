@@ -1,5 +1,5 @@
 /**
- * DingTalk Adapter for CrayCode Desktop.
+ * DingTalk Adapter for SantiCode Desktop.
  *
  * Uses DingTalk Stream to receive bot messages without a public webhook.
  * The desktop Settings page stores clientId/clientSecret via QR registration.
@@ -139,7 +139,7 @@ async function sendText(chatId: string, text: string): Promise<void> {
       body: JSON.stringify({
         msgtype: 'markdown',
         markdown: {
-          title: 'CrayCode',
+          title: 'SantiCode',
           text: chunk,
         },
       }),
@@ -558,8 +558,8 @@ async function handleRobotMessage(data: DingTalkRobotMessage): Promise<void> {
     await sendText(
       chatId,
       success
-        ? '✅ 配对成功！现在可以开始聊天了。\n\n发送消息即可与 CrayCode 对话。发送 /help 查看可用命令。'
-        : '🔒 未授权。请先在 CrayCode 桌面端完成钉钉扫码绑定，再生成 IM 配对码后发送给我。',
+        ? '✅ 配对成功！现在可以开始聊天了。\n\n发送消息即可与 SantiCode 对话。发送 /help 查看可用命令。'
+        : '🔒 未授权。请先在 SantiCode 桌面端完成钉钉扫码绑定，再生成 IM 配对码后发送给我。',
     )
     return
   }

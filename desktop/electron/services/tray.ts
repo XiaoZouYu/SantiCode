@@ -38,11 +38,11 @@ export async function installTray({
   const { Menu, Tray, nativeImage } = await import('electron')
   const icon = nativeImage.createFromPath(resolveTrayIconPath(desktopRoot))
   const tray = new Tray(icon)
-  tray.setToolTip(app.name || 'CrayCode')
+  tray.setToolTip(app.name || 'SantiCode')
   tray.setContextMenu(Menu.buildFromTemplate([
-    { label: 'Show CrayCode', click: show },
+    { label: 'Show SantiCode', click: show },
     { type: 'separator' },
-    { label: 'Quit CrayCode', click: quit },
+    { label: 'Quit SantiCode', click: quit },
   ]))
   tray.on('click', show)
 

@@ -58,13 +58,13 @@ describe('Electron sidecar manager', () => {
       env: {},
     })
 
-    expect(plan.command.replaceAll('\\', '/')).toContain('/Applications/App.app/Contents/Resources/app.asar.unpacked/src-tauri/binaries/claude-sidecar-')
+    expect(plan.command.replaceAll('\\', '/')).toContain('/Applications/App.app/Contents/Resources/app.asar.unpacked/src-tauri/binaries/santicode-sidecar-')
     expect(plan.args).toContain('/Applications/App.app/Contents/Resources/app.asar')
     expect(plan.env.CLAUDE_H5_DIST_DIR).toBe('/Applications/App.app/Contents/Resources/app.asar.unpacked/dist')
   })
 
   it('passes portable config and adapter server URL through the sidecar env', () => {
-    const configDir = mkdtempSync(path.join(tmpdir(), 'cc-haha-config-'))
+    const configDir = mkdtempSync(path.join(tmpdir(), 'santicode-config-'))
     try {
       const env = buildSidecarEnv({ CLAUDE_CONFIG_DIR: configDir }, '/app/dist')
       expect(env.CLAUDE_CONFIG_DIR).toBe(configDir)

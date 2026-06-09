@@ -20,7 +20,7 @@ type CheckOptions = {
   autoDownload?: boolean
 }
 
-const DISMISSED_UPDATE_VERSION_KEY = 'craycode-dismissed-update-version'
+const DISMISSED_UPDATE_VERSION_KEY = 'santicode-dismissed-update-version'
 
 type UpdateStore = {
   status: UpdateStatus

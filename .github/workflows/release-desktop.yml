@@ -23,6 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       macos_signed: ${{ steps.validate.outputs.macos_signed }}
+      windows_signed: ${{ steps.validate.outputs.windows_signed }}
     steps:
       - name: Validate release signing and notarization secrets
         id: validate
@@ -59,6 +60,9 @@ jobs:
           [ -n "$WIN_CSC_KEY_PASSWORD" ] || win_missing+=("WINDOWS_CERTIFICATE_PASSWORD")
           if [ "${#win_missing[@]}" -gt 0 ]; then
             printf '::warning::Windows signing secrets missing (%s): the Windows build will be unsigned. Auto-update still works, but users will see SmartScreen warnings.\n' "${win_missing[*]}"
+            echo "windows_signed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "windows_signed=true" >> "$GITHUB_OUTPUT"
           fi
 
   build:
@@ -158,15 +162,48 @@ jobs:
           bun run build
           bun run build:electron
 
-      - name: Build Electron release artifacts
+      - name: Build Electron release artifacts (signed macOS)
+        if: matrix.smoke_platform == 'macos' && needs.signing-preflight.outputs.macos_signed == 'true'
         working-directory: desktop
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          # 未签名发布：故意不传 CSC_LINK / APPLE_* / WIN_CSC_* 这些 env。
-          # 当对应 secret 缺失时它们会被渲染成空字符串，而 electron-builder 一旦看到
-          # CSC_LINK 这个 key 就会进入证书签名流程，把空路径当成证书去加载，最终报
-          # "<workdir> not a file" 而失败。拿到 Apple Developer ID / Windows 证书后，
-          # 再把对应签名 env 加回来即可开启签名 + 公证。
+          CSC_LINK: ${{ secrets.MACOS_CERTIFICATE }}
+          CSC_KEY_PASSWORD: ${{ secrets.MACOS_CERTIFICATE_PASSWORD }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: bunx electron-builder ${{ matrix.builder_args }} --publish never
+
+      - name: Build Electron release artifacts (unsigned macOS)
+        if: matrix.smoke_platform == 'macos' && needs.signing-preflight.outputs.macos_signed != 'true'
+        working-directory: desktop
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: bunx electron-builder ${{ matrix.builder_args }} --publish never
+
+      - name: Build Electron release artifacts (signed Windows)
+        if: matrix.smoke_platform == 'windows' && needs.signing-preflight.outputs.windows_signed == 'true'
+        working-directory: desktop
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CSC_LINK: ${{ secrets.WINDOWS_CERTIFICATE }}
+          CSC_KEY_PASSWORD: ${{ secrets.WINDOWS_CERTIFICATE_PASSWORD }}
+        run: bunx electron-builder ${{ matrix.builder_args }} --publish never
+
+      - name: Build Electron release artifacts (unsigned Windows)
+        if: matrix.smoke_platform == 'windows' && needs.signing-preflight.outputs.windows_signed != 'true'
+        working-directory: desktop
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: bunx electron-builder ${{ matrix.builder_args }} --publish never
+
+      - name: Build Electron release artifacts (Linux)
+        if: matrix.smoke_platform == 'linux'
+        working-directory: desktop
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
         run: bunx electron-builder ${{ matrix.builder_args }} --publish never
 
@@ -190,40 +227,40 @@ jobs:
           case "${{ matrix.label }}" in
             macOS-ARM64)
               expected=(
-                "CrayCode-${APP_VERSION}-mac-arm64.dmg"
-                "CrayCode-${APP_VERSION}-mac-arm64.dmg.blockmap"
-                "CrayCode-${APP_VERSION}-mac-arm64.zip"
-                "CrayCode-${APP_VERSION}-mac-arm64.zip.blockmap"
+                "SantiCode-${APP_VERSION}-mac-arm64.dmg"
+                "SantiCode-${APP_VERSION}-mac-arm64.dmg.blockmap"
+                "SantiCode-${APP_VERSION}-mac-arm64.zip"
+                "SantiCode-${APP_VERSION}-mac-arm64.zip.blockmap"
                 "latest-mac.yml"
               )
               ;;
             macOS-x64)
               expected=(
-                "CrayCode-${APP_VERSION}-mac-x64.dmg"
-                "CrayCode-${APP_VERSION}-mac-x64.dmg.blockmap"
-                "CrayCode-${APP_VERSION}-mac-x64.zip"
-                "CrayCode-${APP_VERSION}-mac-x64.zip.blockmap"
+                "SantiCode-${APP_VERSION}-mac-x64.dmg"
+                "SantiCode-${APP_VERSION}-mac-x64.dmg.blockmap"
+                "SantiCode-${APP_VERSION}-mac-x64.zip"
+                "SantiCode-${APP_VERSION}-mac-x64.zip.blockmap"
                 "latest-mac.yml"
               )
               ;;
             Linux-x64)
               expected=(
-                "CrayCode-${APP_VERSION}-linux-x86_64.AppImage"
-                "CrayCode-${APP_VERSION}-linux-amd64.deb"
+                "SantiCode-${APP_VERSION}-linux-x86_64.AppImage"
+                "SantiCode-${APP_VERSION}-linux-amd64.deb"
                 "latest-linux.yml"
               )
               ;;
             Linux-ARM64)
               expected=(
-                "CrayCode-${APP_VERSION}-linux-arm64.AppImage"
-                "CrayCode-${APP_VERSION}-linux-arm64.deb"
+                "SantiCode-${APP_VERSION}-linux-arm64.AppImage"
+                "SantiCode-${APP_VERSION}-linux-arm64.deb"
                 "latest-linux-arm64.yml"
               )
               ;;
             Windows-x64)
               expected=(
-                "CrayCode-${APP_VERSION}-win-x64.exe"
-                "CrayCode-${APP_VERSION}-win-x64.exe.blockmap"
+                "SantiCode-${APP_VERSION}-win-x64.exe"
+                "SantiCode-${APP_VERSION}-win-x64.exe.blockmap"
                 "latest.yml"
               )
               ;;
@@ -334,20 +371,20 @@ jobs:
           APP_VERSION: ${{ steps.version.outputs.value }}
         run: |
           expected=(
-            "CrayCode-${APP_VERSION}-mac-arm64.dmg"
-            "CrayCode-${APP_VERSION}-mac-arm64.dmg.blockmap"
-            "CrayCode-${APP_VERSION}-mac-arm64.zip"
-            "CrayCode-${APP_VERSION}-mac-arm64.zip.blockmap"
-            "CrayCode-${APP_VERSION}-mac-x64.dmg"
-            "CrayCode-${APP_VERSION}-mac-x64.dmg.blockmap"
-            "CrayCode-${APP_VERSION}-mac-x64.zip"
-            "CrayCode-${APP_VERSION}-mac-x64.zip.blockmap"
-            "CrayCode-${APP_VERSION}-linux-x86_64.AppImage"
-            "CrayCode-${APP_VERSION}-linux-amd64.deb"
-            "CrayCode-${APP_VERSION}-linux-arm64.AppImage"
-            "CrayCode-${APP_VERSION}-linux-arm64.deb"
-            "CrayCode-${APP_VERSION}-win-x64.exe"
-            "CrayCode-${APP_VERSION}-win-x64.exe.blockmap"
+            "SantiCode-${APP_VERSION}-mac-arm64.dmg"
+            "SantiCode-${APP_VERSION}-mac-arm64.dmg.blockmap"
+            "SantiCode-${APP_VERSION}-mac-arm64.zip"
+            "SantiCode-${APP_VERSION}-mac-arm64.zip.blockmap"
+            "SantiCode-${APP_VERSION}-mac-x64.dmg"
+            "SantiCode-${APP_VERSION}-mac-x64.dmg.blockmap"
+            "SantiCode-${APP_VERSION}-mac-x64.zip"
+            "SantiCode-${APP_VERSION}-mac-x64.zip.blockmap"
+            "SantiCode-${APP_VERSION}-linux-x86_64.AppImage"
+            "SantiCode-${APP_VERSION}-linux-amd64.deb"
+            "SantiCode-${APP_VERSION}-linux-arm64.AppImage"
+            "SantiCode-${APP_VERSION}-linux-arm64.deb"
+            "SantiCode-${APP_VERSION}-win-x64.exe"
+            "SantiCode-${APP_VERSION}-win-x64.exe.blockmap"
           )
 
           missing=()
@@ -391,7 +428,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ steps.version.outputs.value }}
-          name: CrayCode v${{ steps.version.outputs.value }}
+          name: SantiCode v${{ steps.version.outputs.value }}
           body: ${{ steps.release_notes.outputs.body }}
           draft: ${{ github.event_name == 'workflow_dispatch' && inputs.draft || false }}
           prerelease: false

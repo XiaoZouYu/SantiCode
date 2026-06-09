@@ -1,23 +1,23 @@
-# CrayCode
+# SantiCode
 
 <p align="center">
-  <img src="docs/images/logo-horizontal.png" alt="CrayCode" width="480">
+  <img src="docs/images/logo-horizontal.png" alt="SantiCode" width="480">
 </p>
 
 <div align="center">
 
-[![GitHub Stars](https://img.shields.io/github/stars/youshiyilab/craycode?style=social)](https://github.com/youshiyilab/craycode/stargazers)
-[![GitHub Forks](https://img.shields.io/github/forks/youshiyilab/craycode?style=social)](https://github.com/youshiyilab/craycode/network/members)
-[![GitHub Issues](https://img.shields.io/github/issues/youshiyilab/craycode)](https://github.com/youshiyilab/craycode/issues)
-[![GitHub Pull Requests](https://img.shields.io/github/issues-pr/youshiyilab/craycode)](https://github.com/youshiyilab/craycode/pulls)
-[![License](https://img.shields.io/github/license/youshiyilab/craycode)](https://github.com/youshiyilab/craycode/blob/main/LICENSE)
+[![GitHub Stars](https://img.shields.io/github/stars/youshiyilab/santicode?style=social)](https://github.com/youshiyilab/santicode/stargazers)
+[![GitHub Forks](https://img.shields.io/github/forks/youshiyilab/santicode?style=social)](https://github.com/youshiyilab/santicode/network/members)
+[![GitHub Issues](https://img.shields.io/github/issues/youshiyilab/santicode)](https://github.com/youshiyilab/santicode/issues)
+[![GitHub Pull Requests](https://img.shields.io/github/issues-pr/youshiyilab/santicode)](https://github.com/youshiyilab/santicode/pulls)
+[![License](https://img.shields.io/github/license/youshiyilab/santicode)](https://github.com/youshiyilab/santicode/blob/main/LICENSE)
 [![中文](https://img.shields.io/badge/🇨🇳_中文-Available-green)](README.md)
 [![English](https://img.shields.io/badge/🇺🇸_English-当前-blue)](README.en.md)
 [![Docs](https://img.shields.io/badge/📖_Documentation-Visit-FF7A00)](https://sczhiyuan.com.cn)
 
 </div>
 
-A Claude Code build repaired from the source leaked from Anthropic's npm registry on 2026-03-31. CrayCode is now primarily a **desktop Claude Code workspace** for macOS, Windows, and Linux: sessions, projects, branch / Worktree launch, right-side file changes, code diffs, permission review, provider setup, Computer Use, H5 remote access, IM integration, and scheduled tasks in one app.
+SantiCode is a desktop coding agent workbench repaired from the Claude Code source leaked from Anthropic's npm registry on 2026-03-31. It is now primarily a **desktop SantiCode workspace** for macOS, Windows, and Linux: sessions, projects, branch / Worktree launch, right-side file changes, code diffs, permission review, provider setup, Computer Use, H5 remote access, IM integration, and scheduled tasks in one app.
 
 <p align="center">
   <a href="#desktop-preview">Desktop Preview</a> · <a href="#install-the-desktop-app">Install</a> · <a href="#desktop-highlights">Highlights</a> · <a href="#sponsorship--partnership">Sponsorship</a> · <a href="#more-documentation">More Docs</a>
@@ -27,10 +27,10 @@ A Claude Code build repaired from the source leaked from Anthropic's npm registr
 
 ## Desktop Preview
 
-The CrayCode desktop app brings sessions, multi-project navigation, branch / Worktree controls, right-side file changes, code diffs, permission review, provider setup, and remote access into one graphical workspace for daily development flows beyond the terminal.
+The SantiCode desktop app brings sessions, multi-project navigation, branch / Worktree controls, right-side file changes, code diffs, permission review, provider setup, and remote access into one graphical workspace for daily development flows beyond the terminal.
 
 <p align="center">
-  <a href="https://github.com/youshiyilab/craycode/releases"><img src="https://img.shields.io/badge/⬇_Download_Desktop-macOS_%7C_Windows_%7C_Linux-FF7A00?style=for-the-badge" alt="Download Desktop"></a>
+  <a href="https://github.com/youshiyilab/santicode/releases"><img src="https://img.shields.io/badge/⬇_Download_Desktop-macOS_%7C_Windows_%7C_Linux-FF7A00?style=for-the-badge" alt="Download Desktop"></a>
   &nbsp;
   <a href="docs/desktop/04-installation.md"><img src="https://img.shields.io/badge/📖_Install_Guide-Guide-gray?style=for-the-badge" alt="Install Guide"></a>
 </p>
@@ -54,7 +54,7 @@ The CrayCode desktop app brings sessions, multi-project navigation, branch / Wor
 
 ## Install the Desktop App
 
-1. Download the macOS / Windows / Linux desktop installer from [Releases](https://github.com/youshiyilab/craycode/releases).
+1. Download the macOS / Windows / Linux desktop installer from [Releases](https://github.com/youshiyilab/santicode/releases).
 2. On first launch, configure your model provider, API key, and default model in Settings.
 3. This build is currently unsigned, so the first launch needs a one-time manual approval (clear quarantine on macOS, click "Run anyway" on Windows). See the [desktop installation guide](docs/desktop/04-installation.md).
 
@@ -65,7 +65,7 @@ For users who want to debug the underlying CLI, server, or local development flo
 ```bash
 bun install
 cp .env.example .env
-./bin/craycode
+./bin/santicode
 ```
 
 See [environment variables](docs/en/guide/env-vars.md) and [global usage](docs/en/guide/global-usage.md) for more configuration options.
@@ -100,7 +100,7 @@ See [environment variables](docs/en/guide/env-vars.md) and [global usage](docs/e
 | [IM Integration](docs/im/) | Remote chat, project switching, and permission approval via Telegram / Feishu / WeChat / DingTalk |
 | [Computer Use](docs/en/features/computer-use.md) | Desktop control (screenshots, mouse, keyboard) — [Architecture](docs/en/features/computer-use-architecture.md) |
 | [Desktop App](docs/desktop/) | Electron + React GUI client — [Quick Start](docs/desktop/01-quick-start.md) \| [Architecture](docs/desktop/02-architecture.md) \| [Installation](docs/desktop/04-installation.md) |
-| [Global Usage](docs/en/guide/global-usage.md) | Run craycode from any directory |
+| [Global Usage](docs/en/guide/global-usage.md) | Run santicode from any directory |
 | [FAQ](docs/en/guide/faq.md) | Common error troubleshooting |
 | [Source Fixes](docs/en/reference/fixes.md) | Fixes compared with the original leaked source |
 | [Project Structure](docs/en/reference/project-structure.md) | Code directory structure |
@@ -197,13 +197,13 @@ Thanks to the following open-source projects and community practices for referen
 
 ## ⭐ Star History
 
-If this project helps you, please support it with a ⭐ Star so more people can discover CrayCode.
+If this project helps you, please support it with a ⭐ Star so more people can discover SantiCode.
 
-<a href="https://www.star-history.com/#youshiyilab/craycode&Date">
+<a href="https://www.star-history.com/#youshiyilab/santicode&Date">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=youshiyilab/craycode&type=Date&theme=dark" />
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=youshiyilab/craycode&type=Date" />
-    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=youshiyilab/craycode&type=Date" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=youshiyilab/santicode&type=Date&theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=youshiyilab/santicode&type=Date" />
+    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=youshiyilab/santicode&type=Date" />
   </picture>
 </a>
 

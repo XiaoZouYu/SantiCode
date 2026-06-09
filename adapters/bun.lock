@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "claude-code-im-adapters",
+      "name": "santicode-im-adapters",
       "dependencies": {
         "@larksuiteoapi/node-sdk": "^1.60.0",
         "dingtalk-stream": "2.1.4",

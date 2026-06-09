@@ -5,8 +5,8 @@ import { desktopUiPreferencesApi, getProfileAvatarUrl } from './desktopUiPrefere
 const preferences = {
   schemaVersion: 2,
   profile: {
-    displayName: 'cc-haha',
-    subtitle: 'github.com/youshiyilab/craycode',
+    displayName: 'santicode',
+    subtitle: 'github.com/youshiyilab/santicode',
     avatarFile: null,
     avatarUpdatedAt: null,
   },

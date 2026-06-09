@@ -50,8 +50,8 @@ if (scanExit !== 0) {
 await mkdir(binariesDir, { recursive: true })
 
 await compileExecutable({
-  entrypoint: path.join(desktopRoot, 'sidecars/claude-sidecar.ts'),
-  outfileBase: path.join(binariesDir, `claude-sidecar-${targetTriple}`),
+  entrypoint: path.join(desktopRoot, 'sidecars/santicode-sidecar.ts'),
+  outfileBase: path.join(binariesDir, `santicode-sidecar-${targetTriple}`),
   productName: 'Claude Code Sidecar',
   bunTarget,
 })

@@ -55,7 +55,7 @@ Claude's "dreaming" mechanism -- a deep dive into background silent memory conso
 
 ## Illustrations
 
-All illustrations use a dark background (#1a1a2e) + CrayCode orange-blue accent (#FF7A00) style, consistent with the official Claude Code documentation.
+All illustrations use a dark background (#1a1a2e) + SantiCode orange-blue accent (#FF7A00) style, consistent with the official Claude Code documentation.
 
 | Image | Description | Size |
 |-------|-------------|------|
@@ -113,9 +113,9 @@ All illustrations use a dark background (#1a1a2e) + CrayCode orange-blue accent 
 
 ## Related Resources
 
-- [CrayCode Home](/en/)
-- [Memory system source code](https://github.com/youshiyilab/craycode/tree/main/src/memdir/)
-- [Auto-extraction service](https://github.com/youshiyilab/craycode/tree/main/src/services/extractMemories/)
-- [AutoDream service](https://github.com/youshiyilab/craycode/tree/main/src/services/autoDream/)
-- [DreamTask](https://github.com/youshiyilab/craycode/tree/main/src/tasks/DreamTask/)
-- [GitHub Issues](https://github.com/youshiyilab/craycode/issues)
+- [SantiCode Home](/en/)
+- [Memory system source code](https://github.com/youshiyilab/santicode/tree/main/src/memdir/)
+- [Auto-extraction service](https://github.com/youshiyilab/santicode/tree/main/src/services/extractMemories/)
+- [AutoDream service](https://github.com/youshiyilab/santicode/tree/main/src/services/autoDream/)
+- [DreamTask](https://github.com/youshiyilab/santicode/tree/main/src/tasks/DreamTask/)
+- [GitHub Issues](https://github.com/youshiyilab/santicode/issues)

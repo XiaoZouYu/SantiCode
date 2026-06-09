@@ -1,7 +1,7 @@
 import { create } from 'zustand'
 import { isThemeMode, THEME_MODES, type ThemeMode } from '../types/settings'
 
-const THEME_STORAGE_KEY = 'craycode-theme'
+const THEME_STORAGE_KEY = 'santicode-theme'
 
 function getStoredTheme(): ThemeMode {
   try {

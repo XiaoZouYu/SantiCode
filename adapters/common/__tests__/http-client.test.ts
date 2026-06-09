@@ -124,8 +124,8 @@ describe('AdapterHttpClient', () => {
     globalThis.fetch = mock(() =>
       Promise.resolve(new Response(JSON.stringify({
         branch: 'main',
-        repoName: 'craycode',
-        workDir: '/repo/craycode',
+        repoName: 'santicode',
+        workDir: '/repo/santicode',
         changedFiles: 2,
       }), {
         headers: { 'Content-Type': 'application/json' },
@@ -133,7 +133,7 @@ describe('AdapterHttpClient', () => {
     ) as any
 
     const gitInfo = await client.getGitInfo('session-123')
-    expect(gitInfo.repoName).toBe('craycode')
+    expect(gitInfo.repoName).toBe('santicode')
     expect((globalThis.fetch as any).mock.calls[0][0]).toBe(
       'http://127.0.0.1:3456/api/sessions/session-123/git-info',
     )

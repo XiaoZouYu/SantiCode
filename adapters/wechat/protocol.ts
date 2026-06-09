@@ -266,7 +266,7 @@ export async function sendWechatText(params: {
     msg: {
       from_user_id: '',
       to_user_id: params.to,
-      client_id: `craycode-wechat-${crypto.randomUUID()}`,
+      client_id: `santicode-wechat-${crypto.randomUUID()}`,
       message_type: 2,
       message_state: 2,
       item_list: params.text ? [{ type: 1, text_item: { text: params.text } }] : undefined,

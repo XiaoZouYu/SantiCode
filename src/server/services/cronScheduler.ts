@@ -286,7 +286,7 @@ export function resolveCronProjectRoot(
   options: CronCliResolutionOptions = {},
 ): string {
   const env = options.env ?? process.env
-  const explicitRoot = env.CC_HAHA_ROOT?.trim()
+  const explicitRoot = env.SANTICODE_ROOT?.trim()
   if (explicitRoot && isSourceProjectRoot(path.resolve(explicitRoot))) {
     return path.resolve(explicitRoot)
   }
@@ -703,7 +703,7 @@ export class CronScheduler {
       CLAUDE_CODE_ENTRYPOINT: 'sdk-cli',
       CALLER_DIR: workDir,
       PWD: workDir,
-      CC_HAHA_SKIP_DOTENV: '1',
+      SANTICODE_SKIP_DOTENV: '1',
       ...(explicitProviderEnv
         ? {
             CLAUDE_CODE_PROVIDER_MANAGED_BY_HOST: '1',
@@ -728,9 +728,9 @@ export class CronScheduler {
     }
 
     const configDir = this.getConfigDir()
-    const craycodeDir = path.join(configDir, 'craycode')
-    const legacyDir = path.join(configDir, 'cc-haha')
-    const activeDir = existsSync(path.join(craycodeDir, 'providers.json')) ? craycodeDir : legacyDir
+    const santicodeDir = path.join(configDir, 'santicode')
+    const legacyDir = path.join(configDir, 'santicode')
+    const activeDir = existsSync(path.join(santicodeDir, 'providers.json')) ? santicodeDir : legacyDir
     if (existsSync(path.join(activeDir, 'providers.json'))) {
       return true
     }
@@ -760,10 +760,10 @@ export class CronScheduler {
 
     try {
       const configDir = this.getConfigDir()
-      const craycodeDir = path.join(configDir, 'craycode')
-      const legacyDir = path.join(configDir, 'cc-haha')
-      const settingsPath = existsSync(path.join(craycodeDir, 'settings.json'))
-        ? path.join(craycodeDir, 'settings.json')
+      const santicodeDir = path.join(configDir, 'santicode')
+      const legacyDir = path.join(configDir, 'santicode')
+      const settingsPath = existsSync(path.join(santicodeDir, 'settings.json'))
+        ? path.join(santicodeDir, 'settings.json')
         : path.join(legacyDir, 'settings.json')
       const raw = readFileSync(settingsPath, 'utf-8')
       const parsed = JSON.parse(raw) as { env?: Record<string, string> }
@@ -787,8 +787,8 @@ export class CronScheduler {
       CLAUDE_CODE_ENTRYPOINT: 'claude-desktop',
     }
     try {
-      const { hahaOAuthService } = await import('./hahaOAuthService.js')
-      const token = await hahaOAuthService.ensureFreshAccessToken()
+      const { santicodeOAuthService } = await import('./santicodeOAuthService.js')
+      const token = await santicodeOAuthService.ensureFreshAccessToken()
       if (token) {
         env.CLAUDE_CODE_OAUTH_TOKEN = token
       }

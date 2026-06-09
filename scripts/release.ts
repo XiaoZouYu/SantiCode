@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
 /**
- * Release script for CrayCode Desktop
+ * Release script for SantiCode Desktop
  *
  * Usage:
  *   bun run scripts/release.ts patch       # 0.1.0 → 0.1.1
@@ -17,9 +17,47 @@ const root = path.resolve(import.meta.dir, '..')
 
 const VERSION_FILES = [
   {
+    path: path.join(root, 'package.json'),
+    update(content: string, version: string) {
+      return content.replace(/"version":\s*"[^"]*"/, `"version": "${version}"`)
+    },
+  },
+  {
+    path: path.join(root, 'package-lock.json'),
+    update(content: string, version: string) {
+      return content
+        .replace(/("version":\s*")[^"]+(")/, `$1${version}$2`)
+        .replace(
+          /("":\s*\{\n\s+"name":\s*"santicode",\n\s+"version":\s*")[^"]+(")/,
+          `$1${version}$2`,
+        )
+    },
+  },
+  {
     path: path.join(root, 'desktop/package.json'),
     update(content: string, version: string) {
       return content.replace(/"version":\s*"[^"]*"/, `"version": "${version}"`)
+    },
+  },
+  {
+    path: path.join(root, 'desktop/src-tauri/tauri.conf.json'),
+    update(content: string, version: string) {
+      return content.replace(/"version":\s*"[^"]*"/, `"version": "${version}"`)
+    },
+  },
+  {
+    path: path.join(root, 'desktop/src-tauri/Cargo.toml'),
+    update(content: string, version: string) {
+      return content.replace(/^version = "[^"]*"/m, `version = "${version}"`)
+    },
+  },
+  {
+    path: path.join(root, 'desktop/src-tauri/Cargo.lock'),
+    update(content: string, version: string) {
+      return content.replace(
+        /(\[\[package\]\]\nname = "santicode-desktop"\nversion = ")[^"]+(")/,
+        `$1${version}$2`,
+      )
     },
   },
 ]
@@ -115,7 +153,7 @@ console.log('  Creating git commit...')
 await run([
   'git',
   'add',
-  'desktop/package.json',
+  ...VERSION_FILES.map(file => path.relative(root, file.path)),
   path.relative(root, releaseNotesPath),
 ])
 await run(['git', 'commit', '-m', `release: v${next}`])

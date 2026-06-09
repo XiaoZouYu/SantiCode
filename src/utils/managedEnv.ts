@@ -95,20 +95,20 @@ function filterSettingsEnv(
 }
 
 /**
- * Read env vars from ~/.claude/craycode/settings.json (CrayCode-specific provider
- * config). Falls back to ~/.claude/cc-haha/settings.json for backward compat.
+ * Read env vars from ~/.claude/santicode/settings.json (SantiCode-specific provider
+ * config). Falls back to ~/.claude/santicode/settings.json for backward compat.
  * This file is written by ProviderService.syncToSettings() and
  * contains ANTHROPIC_BASE_URL, ANTHROPIC_AUTH_TOKEN, model defaults, etc.
  * Returns an empty object if the file doesn't exist or is invalid.
  */
-function getCcHahaSettingsEnv(): Record<string, string> {
+function getCcSantiCodeSettingsEnv(): Record<string, string> {
   try {
     const configHome = getClaudeConfigHomeDir()
-    const craycodeSettings = join(configHome, 'craycode', 'settings.json')
-    const legacySettings = join(configHome, 'cc-haha', 'settings.json')
+    const santicodeSettings = join(configHome, 'santicode', 'settings.json')
+    const legacySettings = join(configHome, 'santicode', 'settings.json')
     let raw: string
     try {
-      raw = readFileSync(craycodeSettings, 'utf-8')
+      raw = readFileSync(santicodeSettings, 'utf-8')
     } catch {
       raw = readFileSync(legacySettings, 'utf-8')
     }
@@ -178,11 +178,11 @@ export function applySafeConfigEnvironmentVariables(): void {
     )
   }
 
-  // cc-haha provider isolation: apply env from ~/.claude/cc-haha/settings.json
-  // AFTER userSettings so Haha-specific provider config takes priority over
-  // the original Claude Code's settings. This prevents Haha from polluting
+  // santicode provider isolation: apply env from ~/.claude/santicode/settings.json
+  // AFTER userSettings so SantiCode-specific provider config takes priority over
+  // the original Claude Code's settings. This prevents SantiCode from polluting
   // ~/.claude/settings.json while still allowing it to override provider vars.
-  Object.assign(process.env, filterSettingsEnv(getCcHahaSettingsEnv()))
+  Object.assign(process.env, filterSettingsEnv(getCcSantiCodeSettingsEnv()))
 
   // Compute remote-managed-settings eligibility now, with userSettings and
   // flagSettings env applied. Eligibility reads CLAUDE_CODE_USE_BEDROCK,
@@ -225,9 +225,9 @@ export function applyConfigEnvironmentVariables(): void {
 
   Object.assign(process.env, filterSettingsEnv(getSettings_DEPRECATED()?.env))
 
-  // cc-haha provider isolation: same as in applySafeConfigEnvironmentVariables,
-  // apply Haha-specific env last so it overrides the original settings.
-  Object.assign(process.env, filterSettingsEnv(getCcHahaSettingsEnv()))
+  // santicode provider isolation: same as in applySafeConfigEnvironmentVariables,
+  // apply SantiCode-specific env last so it overrides the original settings.
+  Object.assign(process.env, filterSettingsEnv(getCcSantiCodeSettingsEnv()))
 
   // Clear caches so agents are rebuilt with the new env vars
   clearCACertsCache()

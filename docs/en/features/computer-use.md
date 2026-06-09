@@ -134,7 +134,7 @@ Add your terminal app as well. You may need to **restart your terminal** after g
 ### 4. Start
 
 ```bash
-./bin/claude-haha
+./bin/santicode
 ```
 
 ### 5. Use
@@ -152,11 +152,11 @@ Just ask in natural language:
 If you only want the regular Coding Agent and do not want to expose `computer-use` MCP tools, disable it with either command:
 
 ```bash
-claude-haha --no-computer-use
-CLAUDE_COMPUTER_USE_ENABLED=0 claude-haha
+santicode --no-computer-use
+CLAUDE_COMPUTER_USE_ENABLED=0 santicode
 ```
 
-You can also write the global config file at `~/.claude/craycode/computer-use-config.json`:
+You can also write the global config file at `~/.claude/santicode/computer-use-config.json`:
 
 ```json
 {
